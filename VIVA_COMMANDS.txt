@@ -1,0 +1,76 @@
+================================================================================
+BANKEASE - VIVA & LIVE TESTING COMMAND CHEAT SHEET
+================================================================================
+
+1. START MYSQL (IF NOT ALREADY RUNNING)
+--------------------------------------------------------------------------------
+Check in System Settings -> MySQL -> Start MySQL Server
+Verify in Terminal:
+  mysql -u root -p -e "SELECT VERSION();"
+
+(Only needed if resetting/viewing database):
+  mysql -u root -p bankease_db -e "SELECT u.id, u.full_name, u.email, a.account_number, a.balance, a.status FROM users u LEFT JOIN accounts a ON u.id = a.user_id ORDER BY u.id DESC;"
+
+
+2. START BACKEND & FRONTEND (OPEN 2 TERMINAL TABS)
+--------------------------------------------------------------------------------
+Terminal Tab 1 - Backend (http://localhost:5001):
+  cd /Users/sanchita/Desktop/BankEase/backend
+  npm run dev
+
+Terminal Tab 2 - Frontend (http://localhost:5173):
+  cd /Users/sanchita/Desktop/BankEase/frontend
+  npm run dev
+
+
+3. OPEN THE APPLICATION & DEMO CREDENTIALS
+--------------------------------------------------------------------------------
+App URL: http://localhost:5173
+
+Demo Customer 1: aarav.sharma@bankease.demo / Demo@1234  (Account: 401000001001)
+Demo Customer 2: maya.lin@bankease.demo     / Demo@1234  (Account: 401000001002)
+Demo Customer 3: liam.oconnor@bankease.demo / Demo@1234  (Account: 401000001003)
+Demo Admin:      admin@bankease.demo        / Admin@1234
+
+
+4. RUN ALL TESTS LIVE (KEEP BACKEND :5001 & FRONTEND :5173 RUNNING)
+--------------------------------------------------------------------------------
+A. SELENIUM WEBDRIVER + TESTNG (5 TEST CASES)
+  Option 1 (IntelliJ IDEA - Recommended for Demo):
+    Open /Users/sanchita/Desktop/BankEase/tests/selenium-java
+    Right-click testng.xml -> Run 'testng.xml'
+
+  Option 2 (Terminal - Headless):
+    cd /Users/sanchita/Desktop/BankEase/tests/selenium-java
+    mvn test -Dheadless=true
+
+B. CYPRESS E2E TEST (1 TEST CASE)
+  Option 1 (Visual Test Runner GUI):
+    cd /Users/sanchita/Desktop/BankEase/tests/cypress
+    unset ELECTRON_RUN_AS_NODE && npx cypress open
+
+  Option 2 (Terminal - Headless):
+    cd /Users/sanchita/Desktop/BankEase/tests/cypress
+    unset ELECTRON_RUN_AS_NODE && npx cypress run
+
+C. APACHE JMETER LOAD TEST (100 CONCURRENT USERS)
+  Run Load Test + Open HTML Report:
+    cd /Users/sanchita/Desktop/BankEase/tests/jmeter
+    rm -rf results.jtl report && jmeter -n -t BankEase_100_Users.jmx -l results.jtl -e -o report && open report/index.html
+
+  Open JMeter GUI (Thread Group View):
+    jmeter -t /Users/sanchita/Desktop/BankEase/tests/jmeter/BankEase_100_Users.jmx
+
+D. POSTMAN API COLLECTION
+  Import: /Users/sanchita/Desktop/BankEase/postman/BankEase.postman_collection.json
+
+E. JENKINS CI/CD PIPELINE
+  Start Jenkins:
+    brew services start jenkins-lts
+
+  Open: http://localhost:8080
+  Job:  BankEase-CI-CD -> Click "Build Now"
+
+================================================================================
+GITHUB REPOSITORY: https://github.com/sanchitaaa10/BankEase.git
+================================================================================
