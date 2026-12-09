@@ -4,10 +4,15 @@
   background-color: var(--bg-secondary);
 }
 
+/* Deep Emerald Sidebar */
 .sidebar {
-  width: 248px;
-  background-color: var(--bg-primary);
-  border-right: 1px solid var(--border-color);
+  width: 252px;
+  background-color: #08291E;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 36px 36px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
   padding: 22px 16px;
@@ -21,14 +26,14 @@
 
 .sidebar-brand {
   padding: 4px 10px 22px;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   margin-bottom: 18px;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   flex: 1;
 }
 
@@ -36,13 +41,13 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 10px 12px;
+  padding: 10px 13px;
   border-radius: var(--radius-sm);
   font-size: 14px;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: #A8BEB3;
   transition: all var(--transition);
-  border: none;
+  border: 1px solid transparent;
   background: none;
   width: 100%;
   text-align: left;
@@ -50,23 +55,25 @@
 }
 
 .sidebar-link:hover {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
 }
 
 .sidebar-link.active {
-  background-color: var(--pastel-lavender);
-  color: #4d3f6e;
+  background-color: rgba(85, 201, 142, 0.16);
+  border-color: rgba(85, 201, 142, 0.28);
+  color: #5CE09B;
+  font-weight: 600;
 }
 
 .sidebar-footer {
   padding-top: 14px;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .main-wrapper {
   flex: 1;
-  margin-left: 248px;
+  margin-left: 252px;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -102,9 +109,10 @@
 }
 
 .topbar-title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   margin: 0;
+  color: var(--text-primary);
 }
 
 .topbar-user {
@@ -114,17 +122,17 @@
 }
 
 .user-avatar {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background-color: var(--pastel-blue);
-  color: #31537d;
+  background-color: #08291E;
+  color: #F4C851;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13px;
-  border: 1px solid #d9e5f6;
+  border: 2px solid #E2F5EB;
 }
 
 .main-content {
@@ -134,18 +142,24 @@
   margin: 0 auto;
 }
 
-/* Welcome header */
+/* Deep Emerald Welcome Banner */
 .welcome-banner {
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-color);
+  background-color: #08291E;
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(28, 108, 76, 0.5) 0%, transparent 60%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-md);
-  padding: 24px 28px;
+  padding: 26px 28px;
   margin-bottom: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+  color: #FFFFFF;
 }
 
 .welcome-banner-text {
@@ -154,15 +168,16 @@
 }
 
 .welcome-banner h2 {
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   margin: 0 0 4px;
+  color: #FFFFFF;
 }
 
 .welcome-banner p {
   font-size: 13.5px;
-  color: var(--text-secondary);
+  color: #B4C8BE;
   margin: 0;
 }
 
@@ -180,11 +195,12 @@
   border-radius: var(--radius-md);
   padding: 20px;
   box-shadow: var(--shadow-xs);
-  transition: transform var(--transition);
+  transition: transform var(--transition), border-color var(--transition);
 }
 
 .stat-card:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  border-color: #C7DBD0;
 }
 
 .stat-card-top {
@@ -201,17 +217,17 @@
 }
 
 .stat-card-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .stat-card-value {
-  font-size: 22px;
-  font-weight: 600;
+  font-size: 23px;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text-primary);
 }
@@ -250,8 +266,8 @@
 }
 
 .panel-title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   margin: 0;
 }
 
@@ -277,11 +293,11 @@
 .data-table th {
   text-align: left;
   padding: 11px 12px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 700;
   color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   border-bottom: 1px solid var(--border-color);
   background-color: var(--bg-secondary);
 }
@@ -298,7 +314,7 @@
 }
 
 .data-table tbody tr:hover {
-  background-color: #fafbfc;
+  background-color: #F9FBFA;
 }
 
 .mono-text {
@@ -395,7 +411,7 @@
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(32, 33, 36, 0.3);
+    background: rgba(6, 29, 21, 0.45);
     z-index: 45;
   }
 

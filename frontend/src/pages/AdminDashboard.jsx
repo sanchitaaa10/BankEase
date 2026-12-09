@@ -26,7 +26,7 @@ import DashboardCard from '../components/DashboardCard';
 import { formatCurrency } from '../components/TransactionTable';
 import { SkeletonCards } from '../components/LoadingSpinner';
 
-const PIE_COLORS = ['#6F987D', '#B86B5B'];
+const PIE_COLORS = ['#1D8A56', '#B84A39'];
 
 export default function AdminDashboard() {
   const [data, setData] = useState(null);
@@ -132,9 +132,9 @@ export default function AdminDashboard() {
                   type="monotone"
                   dataKey="count"
                   name="Transactions"
-                  stroke="#8A7CAF"
-                  fill="#EDE9F8"
-                  strokeWidth={2}
+                  stroke="#1D8A56"
+                  fill="#E2F5EB"
+                  strokeWidth={2.2}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -152,7 +152,7 @@ export default function AdminDashboard() {
                 <XAxis dataKey="type" tick={{ fontSize: 12, fill: '#858B95' }} />
                 <YAxis tick={{ fontSize: 12, fill: '#858B95' }} />
                 <Tooltip />
-                <Bar dataKey="count" name="Count" fill="#6F987D" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="count" name="Count" fill="#08291E" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
