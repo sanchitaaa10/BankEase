@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="BankEase Selenium Suite">
+    <test name="BankEase Core Banking Tests">
+        <classes>
+            <class name="com.bankease.tests.BankEaseSeleniumTests"/>
+        </classes>
+    </test>
+</suite>
