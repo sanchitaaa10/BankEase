@@ -3,7 +3,7 @@
   min-height: 100vh;
   background-color: #072219;
   color: #F4F7F5;
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
@@ -166,10 +166,11 @@
 }
 
 .be-hero-title {
-  font-size: clamp(40px, 5.2vw, 62px);
+  font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+  font-size: clamp(42px, 5.4vw, 66px);
   font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
   color: #FFFFFF;
   margin: 0 0 22px;
   animation: beFadeUp 0.65s ease-out 0.08s both;
@@ -434,7 +435,8 @@
 }
 
 .be-section-title {
-  font-size: 28px;
+  font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.025em;
   color: #FFFFFF;
