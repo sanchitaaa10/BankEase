@@ -1,0 +1,175 @@
+{
+  "info": {
+    "name": "BankEase Banking Management System API",
+    "description": "Postman collection for BankEase REST APIs including authentication, account enquiry, atomic fund transfers, transaction history, and admin customer management.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5001/api" },
+    { "key": "customerToken", "value": "" },
+    { "key": "adminToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Priya Patel\",\n  \"email\": \"priya.patel@bankease.demo\",\n  \"phone\": \"+1-555-0144\",\n  \"password\": \"Secure@123\",\n  \"confirmPassword\": \"Secure@123\"\n}"
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Registration successful! Your BankEase account has been created.\",\n  \"token\": \"<jwt_token>\",\n  \"user\": {\n    \"fullName\": \"Priya Patel\",\n    \"email\": \"priya.patel@bankease.demo\",\n    \"role\": \"CUSTOMER\",\n    \"accountNumber\": \"4010XXXXXXXX\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Auth - Login Customer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('customerToken', json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav.sharma@bankease.demo\",\n  \"password\": \"Demo@1234\",\n  \"rememberMe\": false\n}"
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Login successful.\",\n  \"token\": \"<jwt_token>\",\n  \"user\": {\n    \"fullName\": \"Aarav Sharma\",\n    \"email\": \"aarav.sharma@bankease.demo\",\n    \"role\": \"CUSTOMER\",\n    \"accountNumber\": \"401000001001\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Auth - Current User",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+        "url": "{{baseUrl}}/auth/me"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"user\": {\n    \"fullName\": \"Aarav Sharma\",\n    \"email\": \"aarav.sharma@bankease.demo\",\n    \"role\": \"CUSTOMER\",\n    \"account\": {\n      \"accountNumber\": \"401000001001\",\n      \"accountType\": \"SAVINGS\",\n      \"balance\": 12500,\n      \"status\": \"ACTIVE\"\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. Account - Get Balance",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+        "url": "{{baseUrl}}/accounts/balance"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"accountNumber\": \"401000001001\",\n  \"balance\": 12500,\n  \"status\": \"ACTIVE\",\n  \"currency\": \"USD\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. Transfer - Execute Fund Transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{customerToken}}" },
+          { "key": "Idempotency-Key", "value": "{{$guid}}" }
+        ],
+        "url": "{{baseUrl}}/transfers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"receiverAccountNumber\": \"401000001002\",\n  \"amount\": 150.00,\n  \"description\": \"Postman test transfer\"\n}"
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Fund transfer completed successfully.\",\n  \"transfer\": {\n    \"referenceId\": \"TXN-20261209-AB12CD34\",\n    \"senderAccountNumber\": \"401000001001\",\n    \"receiverAccountNumber\": \"401000001002\",\n    \"amount\": 150,\n    \"status\": \"SUCCESS\",\n    \"newBalance\": 12350\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Transactions - Get History",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+        "url": "{{baseUrl}}/transactions?page=1&limit=10"
+      }
+    },
+    {
+      "name": "7. Admin - Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('adminToken', json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@bankease.demo\",\n  \"password\": \"Admin@1234\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Admin - List Customers",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/customers?page=1&limit=10"
+      }
+    },
+    {
+      "name": "9. Admin - Create Customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+        ],
+        "url": "{{baseUrl}}/admin/customers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Nora Reed\",\n  \"email\": \"nora.reed@bankease.demo\",\n  \"phone\": \"+1-555-0188\",\n  \"password\": \"Demo@1234\",\n  \"accountType\": \"SAVINGS\",\n  \"initialBalance\": 2500\n}"
+        }
+      }
+    }
+  ]
+}
