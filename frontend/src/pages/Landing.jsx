@@ -7,7 +7,6 @@ import {
   Activity,
   Lock,
   ArrowRight,
-  CheckCircle2,
 } from 'lucide-react';
 
 export default function Landing() {
@@ -33,10 +32,6 @@ export default function Landing() {
 
       <section className="hero-section corner-pattern-tr corner-pattern-bl">
         <div className="hero-content">
-          <div className="hero-pill">
-            <CheckCircle2 size={14} />
-            <span>Educational Banking Simulation</span>
-          </div>
           <h1 className="hero-title">Banking, made simpler.</h1>
           <p className="hero-subtitle">
             A calm, modern digital banking workspace to check balances, transfer
