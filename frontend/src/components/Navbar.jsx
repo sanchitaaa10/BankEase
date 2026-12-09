@@ -27,9 +27,9 @@ export function Navbar({ title, onMenuClick }) {
       </div>
 
       <div className="topbar-user">
-        <span className={`badge ${user?.role === 'ADMIN' ? 'badge-lavender' : 'badge-mint'}`}>
-          {user?.role === 'ADMIN' ? 'Administrator' : 'Demo Simulation'}
-        </span>
+        {user?.role === 'ADMIN' && (
+          <span className="badge badge-lavender">Administrator</span>
+        )}
         <div style={{ textAlign: 'right', display: 'none' }} className="user-meta-desktop">
           <div style={{ fontSize: 13.5, fontWeight: 500 }}>{user?.fullName}</div>
         </div>
