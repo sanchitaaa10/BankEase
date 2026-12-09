@@ -129,6 +129,20 @@ export default function Landing() {
                 </div>
                 <div className="be-phone-tx-amt">-$49.50</div>
               </div>
+              <div className="be-phone-tx-row">
+                <div>
+                  <div className="be-phone-tx-name">Cloud Subscription</div>
+                  <div className="be-phone-tx-time">Dec 7 &bull; 08:30</div>
+                </div>
+                <div className="be-phone-tx-amt">-$19.00</div>
+              </div>
+              <div className="be-phone-tx-row">
+                <div>
+                  <div className="be-phone-tx-name">Liam OConnor</div>
+                  <div className="be-phone-tx-time">Dec 6 &bull; 16:05</div>
+                </div>
+                <div className="be-phone-tx-amt be-amt-pos">+$320.00</div>
+              </div>
             </div>
           </div>
 
