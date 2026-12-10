@@ -117,7 +117,7 @@
               <latency>true</latency>
               <timestamp>true</timestamp>
               <success>true</success>
-              <label>true</success>
+              <label>true</label>
               <code>true</code>
               <message>true</message>
               <threadName>true</threadName>
